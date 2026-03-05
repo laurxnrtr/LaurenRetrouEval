@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvel élève à Poudlard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Nouvel élève à Poudlard</h1>
+    </header>
+    <main>
+        <section id="choix">
+            <p id="eleve">...</p>
+            <button id="btnEleve">Nouvel élève</button>
+            <button id="btnChoixpeau" disabled>Choixpeau !</button>
+
+            
+        </section>
+
+        <section id="maisons">
+            <div>
+                <h2>Gryffondor</h2>
+                <ul id="Gryffondor"></ul>
+            </div>
+            <div>
+                <h2>Serpentard</h2>
+                <ul id="Serpentard"></ul>
+            </div>
+            <div>
+                <h2>Serdaigle</h2>
+                <ul id="Serdaigle"></ul>
+            </div>
+            <div>
+                <h2>Poufsouffle</h2>
+                <ul id="Poufsouffle"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/fct.js"></script>
+    <script>
+        //on écoute le clic sur les boutons
+        document.querySelector('#btnEleve').addEventListener('click', nouveauEleve)
+        document.querySelector('#btnChoixpeau').addEventListener('click', choixpeau)
+    </script>
+</body>
+</html>

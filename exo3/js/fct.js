@@ -1,4 +1,4 @@
-// empacement LaurenRetrouEval/exo3/js/fct.js
+// emplacement LaurenRetrouEval/exo3/js/fct.js
 
 //on affiche les infos d'un acteur
 async function fetchPerson(id) {
@@ -72,7 +72,7 @@ async function fetchCredits(id, name) {
 		if(res.ok) {
 			console.log('url dispo')
 
-			//on sort les données au format json
+			//on recup les données
 			let data = await res.json()
 			console.log(data)
 
@@ -81,11 +81,24 @@ async function fetchCredits(id, name) {
 			title.innerHTML = 'Filmographie de '+name
 			document.querySelector('main').appendChild(title)
 
+			//si aucune série
+			if(data.length == 0) {
+				console.log('aucune filmographie')
+
+				//on crée un message
+				const err = document.createElement('em')
+				err.innerHTML = 'Cet acteur n\'a aucune filmographie disponible'
+
+				//on l'ajoute dans le main
+				document.querySelector('main').appendChild(err)
+			}
+
 			//on boucle sur chaque série
 			for(let i = 0; i < data.length; i++) {
 
-				//on crée un article
+				//on crée article
 				const art = document.createElement('article')
+				art.classList.add('serie')
 
 				//nom de la série
 				const serieName = document.createElement('p')
