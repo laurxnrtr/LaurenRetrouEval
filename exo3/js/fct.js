@@ -113,3 +113,7 @@ async function fetchCredits(id, name) {
 	}
 }
 
+//fonction qui retourne un nombre entier entre 1 et max
+function getRandomInt(max){
+    return Math.ceil(Math.random()*max)
+}
